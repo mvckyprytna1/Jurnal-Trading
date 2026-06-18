@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jurnal Trading & Kalkulator Scalping</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   PREMIUM GLASSMORPHISM CORE STYLING (SUPER LIGHTWEIGHT)
+========================================================================= */
+:root {
+  --font-sans: 'Poppins', sans-serif;
+  --border-radius-md: 12px;
+  --border-radius-lg: 24px;
+  --color-background-primary: rgba(17, 24, 39, 0.55);
+  --color-background-secondary: rgba(255, 255, 255, 0.04);
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-border-primary: rgba(99, 102, 241, 0.4);
+  --color-border-secondary: rgba(255, 255, 255, 0.09);
+  --color-border-tertiary: rgba(255, 255, 255, 0.04);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+  background-color: #0b0f19;
+  /* Efek background orbs bercahaya menggunakan gradasi radial murni murni tanpa gambar */
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(99, 102, 241, 0.09) 0%, transparent 45%);
+  background-attachment: fixed;
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  overflow-x: hidden;
+}
+
+.wrap { 
+  padding: 2rem 0; 
+  font-family: var(--font-sans);
+  width: 100%;
+  max-width: 620px;
+}
+
+/* --- Navigation & Tabs --- */
+.tab-bar { 
+  display: flex; 
+  gap: 8px; 
+  flex-wrap: nowrap; 
+  margin-bottom: 1.5rem;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 6px;
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-border-tertiary);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.tab { 
+  flex: 1;
+  padding: 10px 12px; 
+  border-radius: 16px; 
+  border: 1px solid transparent;
+  background: transparent; 
+  cursor: pointer; 
+  font-size: 13px; 
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.tab.active { 
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(16, 185, 129, 0.05)); 
+  color: var(--color-text-primary); 
+  font-weight: 600; 
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.panel { display: none; opacity: 0; transform: translateY(8px); animation: fadeIn 0.3s forwards ease-out; }
+.panel.active { display: block; }
+@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+/* --- Glassmorphic Cards --- */
+.card { 
+  background: var(--color-background-primary); 
+  border: 1px solid var(--color-border-secondary); 
+  border-radius: var(--border-radius-lg); 
+  padding: 1.5rem; 
+  margin-bottom: 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+}
+
+.sec { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 14px; letter-spacing: 0.3px; }
+.row, .row3 { display: grid; gap: 12px; margin-bottom: 12px; }
+.row { grid-template-columns: 1fr 1fr; }
+.row3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* --- Form Fields & Inputs --- */
+.field label { font-size: 11px; color: var(--color-text-secondary); display: block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; }
+.field input, .field select, .field textarea { 
+  width: 100%; 
+  font-size: 13px; 
+  font-family: var(--font-sans);
+  border-radius: var(--border-radius-md); 
+  border: 1px solid rgba(255, 255, 255, 0.08); 
+  padding: 9px 12px; 
+  background: rgba(0, 0, 0, 0.25); 
+  color: var(--color-text-primary);
+  outline: none;
+  transition: all 0.2s ease;
+  -webkit-appearance: none; /* Reset Android native styling */
+}
+.field input:focus, .field select:focus, .field textarea:focus { 
+  border-color: #6366f1; 
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  background: rgba(0, 0, 0, 0.35);
+}
+.field textarea { resize: vertical; min-height: 60px; }
+
+/* --- Interactive Buttons --- */
+.btn-primary { 
+  background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); 
+  border: none; 
+  border-radius: var(--border-radius-md); 
+  padding: 10px 20px; 
+  font-size: 13px; 
+  font-weight: 600; 
+  cursor: pointer; 
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+  transition: all 0.2s ease;
+}
+.btn-primary:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(79, 70, 229, 0.45); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-danger { 
+  background: rgba(239, 68, 68, 0.08); 
+  border: 1px solid rgba(239, 68, 68, 0.25); 
+  border-radius: var(--border-radius-md); 
+  padding: 6px 14px; 
+  font-size: 12px; 
+  font-weight: 500;
+  cursor: pointer; 
+  color: #f87171;
+  transition: all 0.2s ease;
+}
+.btn-danger:hover { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.4); }
+
+.divider { height: 1px; background: var(--color-border-secondary); margin: 16px 0; opacity: 0.4; }
+
+/* --- Dashboard Metrics Grid --- */
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.metric { 
+  background: rgba(255, 255, 255, 0.02); 
+  border: 1px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md); 
+  padding: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+.metric .mlabel { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px; font-weight: 400; }
+.metric .mval { font-size: 18px; font-weight: 600; color: var(--color-text-primary); letter-spacing: -0.3px; }
+
+/* --- Color Variables Realignment --- */
+.green, .metric .mval.green, .calc-row .green { color: #34d399 !important; text-shadow: 0 0 12px rgba(52, 211, 153, 0.15); }
+.red, .metric .mval.red, .calc-row .red { color: #f87171 !important; text-shadow: 0 0 12px rgba(248, 113, 113, 0.15); }
+.amber, .metric .mval.amber, .amber-t { color: #fbbf24 !important; text-shadow: 0 0 12px rgba(251, 191, 36, 0.15); }
+
+/* --- Modern Log Table --- */
+.log-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.log-table th { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--color-border-secondary); color: var(--color-text-secondary); font-weight: 500; text-transform: uppercase; font-size: 10px; letter-spacing: 0.5px; }
+.log-table td { padding: 12px 8px; border-bottom: 1px solid var(--color-border-tertiary); color: var(--color-text-primary); }
+.log-table tr:last-child td { border-bottom: none; }
+
+/* Table Badges */
+.badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 99px; font-weight: 600; text-align: center; }
+.badge.w { background: rgba(52, 211, 153, 0.12); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.2); }
+.badge.l { background: rgba(248, 113, 113, 0.12); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.2); }
+
+/* --- Live Verdict & Output Boxes --- */
+.verdict-box { border-radius: var(--border-radius-md); padding: 14px 16px; margin-top: 14px; border: 1px solid transparent; }
+.verdict-box.pass { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.25); }
+.verdict-box.fail { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.25); }
+.verdict-box.warn { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.25); }
+
+.verdict-text { font-size: 14px; font-weight: 600; }
+.verdict-text.pass, .verdict-sub.pass { color: #34d399; }
+.verdict-text.fail, .verdict-sub.fail { color: #f87171; }
+.verdict-text.warn, .verdict-sub.warn { color: #fbbf24; }
+.verdict-sub { font-size: 12px; margin-top: 5px; opacity: 0.9; line-height: 1.4; }
+
+.note { font-size: 12px; color: var(--color-text-secondary); margin-top: 8px; line-height: 1.5; }
+
+.calc-out { background: rgba(0, 0, 0, 0.2); border-radius: var(--border-radius-md); padding: 12px 16px; margin-top: 14px; border: 1px solid var(--color-border-tertiary); }
+.calc-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--color-border-tertiary); }
+.calc-row:last-child { border-bottom: none; font-weight: 600; padding-top: 8px; }
+
+/* Screen reader only utility */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* --- Responsive Layout for Mobile/Android --- */
+@media(max-width:500px){
+  .row, .row3 { grid-template-columns: 1fr; gap: 10px; }
+  .wrap { padding: 1rem 0; }
+  .card { padding: 1.15rem; }
+  .tab-bar { overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  .tab { flex: none; padding: 8px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================================
+     STRUKTUR HTML ASLI ANDA (100% UTUH & TIDAK DIUBAH SAMA SEKALI)
+========================================================================= -->
+
+<div class="wrap">
+<h2 class="sr-only">Jurnal trading dan kalkulator backtest scalping saham BEI</h2>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="showTab('jurnal')">Jurnal Trading</button>
+  <button class="tab" onclick="showTab('kalkulator')">Kalkulator Trade</button>
+  <button class="tab" onclick="showTab('backtest')">Statistik Backtest</button>
+</div>
+
+<!-- JURNAL -->
+<div id="tab-jurnal" class="panel active">
+  <div class="card">
+    <div class="sec">Tambah transaksi baru</div>
+    <div class="row">
+      <div class="field"><label>Tanggal</label><input type="date" id="j-tgl"></div>
+      <div class="field"><label>Kode saham</label><input type="text" id="j-kode" placeholder="BBRI" maxlength="6" style="text-transform:uppercase"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Screener dipakai</label>
+        <select id="j-screener">
+          <option value="Momentum Pagi">Momentum Pagi</option>
+          <option value="Volume Breakout">Volume Breakout</option>
+          <option value="Pullback Scalping">Pullback Scalping</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+      <div class="field"><label>Jam entry</label><input type="time" id="j-entry-time"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label>Harga entry (Rp)</label><input type="number" id="j-entry" placeholder="5200"></div>
+      <div class="field"><label>Harga exit (Rp)</label><input type="number" id="j-exit" placeholder="5300"></div>
+      <div class="field"><label>Lot</label><input type="number" id="j-lot" placeholder="10"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label>Target SL (Rp)</label><input type="number" id="j-sl" placeholder="5100"></div>
+      <div class="field"><label>Target TP1 (Rp)</label><input type="number" id="j-tp" placeholder="5310"></div>
+      <div class="field"><label>Hasil</label>
+        <select id="j-hasil">
+          <option value="W">Win</option>
+          <option value="L">Loss</option>
+          <option value="BE">Breakeven</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:10px"><label>Alasan entry & evaluasi</label><textarea id="j-notes" placeholder="Setup breakout valid, volume 2x, IHSG hijau..."></textarea></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn-primary" onclick="tambahJurnal()">Simpan transaksi</button>
+      <span id="j-msg" style="font-size:12px;color:var(--color-text-secondary)"></span>
+    </div>
+  </div>
+
+  <div class="card" id="jurnal-list-card" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div class="sec" style="margin:0">Riwayat transaksi</div>
+      <button class="btn-danger" onclick="clearJurnal()">Hapus semua</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="log-table">
+        <thead><tr>
+          <th style="width:80px">Tanggal</th>
+          <th style="width:55px">Saham</th>
+          <th style="width:75px">Entry</th>
+          <th style="width:75px">Exit</th>
+          <th style="width:45px">Lot</th>
+          <th style="width:80px">P/L bersih</th>
+          <th style="width:45px">Hasil</th>
+          <th style="width:30px"></th>
+        </tr></thead>
+        <tbody id="jurnal-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- KALKULATOR -->
+<div id="tab-kalkulator" class="panel">
+  <div class="card">
+    <div class="sec">Kalkulator per trade</div>
+    <div class="row">
+      <div class="field"><label>Modal total (Rp)</label><input type="number" id="k-modal" placeholder="10000000" oninput="hitung()"></div>
+      <div class="field"><label>Risiko per trade (%)</label><input type="number" id="k-risk-pct" placeholder="2" step="0.1" oninput="hitung()"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label>Harga entry (Rp)</label><input type="number" id="k-entry" placeholder="5200" oninput="hitung()"></div>
+      <div class="field"><label>Stop loss (Rp)</label><input type="number" id="k-sl" placeholder="5100" oninput="hitung()"></div>
+      <div class="field"><label>Target TP (Rp)</label><input type="number" id="k-tp" placeholder="5410" oninput="hitung()"></div>
+    </div>
+
+    <div class="calc-out" id="k-out" style="display:none">
+      <div class="calc-row"><span style="color:var(--color-text-secondary)">Risiko per trade</span><span id="k-risiko-rp"></span></div>
+      <div class="calc-row"><span style="color:var(--color-text-secondary)">Rekomendasi lot</span><span id="k-lot"></span></div>
+      <div class="calc-row"><span style="color:var(--color-text-secondary)">Modal dipakai</span><span id="k-modal-dipakai"></span></div>
+      <div class="calc-row"><span style="color:var(--color-text-secondary)">Risk % dari modal</span><span id="k-risk-check"></span></div>
+      <div class="calc-row"><span style="color:var(--color-text-secondary)">Fee beli (0.15%)</span><span id="k-fee-beli"></span></div>
+      <div class="calc-row"><span style="color:var(--color-text-secondary)">Fee jual (0.25%)</span><span id="k-fee-jual"></span></div>
+      <div class="divider"></div>
+      <div class="calc-row"><span style="color:var(--color-text-secondary)">Potensi loss (bersih)</span><span id="k-pl-loss" class="red"></span></div>
+      <div class="calc-row"><span style="color:var(--color-text-secondary)">Potensi profit TP (bersih)</span><span id="k-pl-tp" class="green"></span></div>
+      <div class="calc-row"><span>Risk:Reward</span><span id="k-rr" style="font-weight:500"></span></div>
+    </div>
+    <div id="k-verdict" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- BACKTEST -->
+<div id="tab-backtest" class="panel">
+  <div class="card">
+    <div class="sec">Statistik backtest otomatis</div>
+    <div class="note" style="margin-bottom:12px">Dihitung dari semua transaksi di jurnal yang sudah disimpan.</div>
+    <div class="metric-grid" id="bt-metrics">
+      <div class="metric"><div class="mlabel">Total trade</div><div class="mval" id="bt-total">0</div></div>
+      <div class="metric"><div class="mlabel">Win</div><div class="mval green" id="bt-win">0</div></div>
+      <div class="metric"><div class="mlabel">Loss</div><div class="mval red" id="bt-loss">0</div></div>
+      <div class="metric"><div class="mlabel">Winrate</div><div class="mval" id="bt-wr">0%</div></div>
+    </div>
+    <div class="metric-grid">
+      <div class="metric"><div class="mlabel">Avg gain bersih</div><div class="mval green" id="bt-avg-gain">-</div></div>
+      <div class="metric"><div class="mlabel">Avg loss bersih</div><div class="mval red" id="bt-avg-loss">-</div></div>
+      <div class="metric"><div class="mlabel">Reward:Risk</div><div class="mval" id="bt-rr">-</div></div>
+      <div class="metric"><div class="mlabel">Expectancy</div><div class="mval" id="bt-exp">-</div></div>
+    </div>
+    <div class="metric-grid">
+      <div class="metric"><div class="mlabel">Total P/L bersih</div><div class="mval" id="bt-total-pl">Rp 0</div></div>
+      <div class="metric"><div class="mlabel">Max drawdown</div><div class="mval red" id="bt-dd">-</div></div>
+      <div class="metric"><div class="mlabel">Best trade</div><div class="mval green" id="bt-best">-</div></div>
+      <div class="metric"><div class="mlabel">Worst trade</div><div class="mval red" id="bt-worst">-</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="sec">Rumus yang dipakai</div>
+    <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.8">
+      <div>P/L bersih = (Exit - Entry) x Lot x 100 - Fee beli - Fee jual</div>
+      <div>Fee beli = Entry x Lot x 100 x 0.0015</div>
+      <div>Fee jual = Exit x Lot x 100 x 0.0025</div>
+      <div>Winrate = Win / Total x 100%</div>
+      <div>Expectancy = (Winrate x Avg Gain) - ((1-Winrate) x Avg Loss)</div>
+      <div>Max drawdown = kerugian kumulatif terbesar berturut-turut</div>
+    </div>
+    <div id="bt-verdict" style="margin-top:12px"></div>
+  </div>
+</div>
+
+</div>
+
+<!-- =========================================================================
+     JAVASCRIPT ASLI ANDA (100% UTUH & TIDAK DIUBAH SAMA SEKALI)
+========================================================================= -->
+<script>
+let trades = JSON.parse(localStorage.getItem('vicky_trades') || '[]');
+
+function showTab(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'backtest') renderBacktest();
+  if (name === 'jurnal') renderJurnal();
+}
+
+function fmt(n) { return n.toLocaleString('id-ID'); }
+function fmtRp(n) { return 'Rp ' + Math.round(n).toLocaleString('id-ID'); }
+
+function tambahJurnal() {
+  const tgl = document.getElementById('j-tgl').value;
+  const kode = document.getElementById('j-kode').value.trim().toUpperCase();
+  const entry = parseFloat(document.getElementById('j-entry').value);
+  const exit = parseFloat(document.getElementById('j-exit').value);
+  const lot = parseFloat(document.getElementById('j-lot').value);
+  const sl = parseFloat(document.getElementById('j-sl').value) || 0;
+  const tp = parseFloat(document.getElementById('j-tp').value) || 0;
+  const hasil = document.getElementById('j-hasil').value;
+  const screener = document.getElementById('j-screener').value;
+  const notes = document.getElementById('j-notes').value;
+  const time = document.getElementById('j-entry-time').value;
+
+  if (!tgl || !kode || !entry || !exit || !lot) {
+    document.getElementById('j-msg').textContent = 'Isi tanggal, kode, entry, exit, dan lot dulu.';
+    return;
+  }
+
+  const modal = entry * lot * 100;
+  const feeBeli = modal * 0.0015;
+  const feeJual = exit * lot * 100 * 0.0025;
+  const gross = (exit - entry) * lot * 100;
+  const net = gross - feeBeli - feeJual;
+
+  trades.push({ tgl, kode, screener, time, entry, exit, lot, sl, tp, hasil, notes, net, feeBeli, feeJual, modal });
+  saveTrades();
+  renderJurnal();
+  document.getElementById('j-msg').textContent = 'Tersimpan.';
+  setTimeout(() => document.getElementById('j-msg').textContent = '', 2000);
+
+  ['j-kode','j-entry','j-exit','j-lot','j-sl','j-tp','j-notes','j-entry-time'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('j-hasil').value = 'W';
+}
+
+function saveTrades() {
+  try { localStorage.setItem('vicky_trades', JSON.stringify(trades)); } catch(e) {}
+}
+
+function renderJurnal() {
+  const tbody = document.getElementById('jurnal-tbody');
+  document.getElementById('jurnal-list-card').style.display = trades.length ? 'block' : 'none';
+  tbody.innerHTML = trades.map((t, i) => {
+    const netColor = t.net >= 0 ? 'green' : 'red';
+    return `<tr>
+      <td>${t.tgl}</td>
+      <td style="font-weight:500">${t.kode}</td>
+      <td>${fmt(t.entry)}</td>
+      <td>${fmt(t.exit)}</td>
+      <td>${t.lot}</td>
+      <td class="${netColor}" style="font-weight:500">${fmtRp(t.net)}</td>
+      <td><span class="badge ${t.hasil === 'W' ? 'w' : t.hasil === 'L' ? 'l' : ''}">${t.hasil}</span></td>
+      <td><button style="background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:16px" onclick="hapusTrade(${i})" aria-label="Hapus">×</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function hapusTrade(i) {
+  trades.splice(i, 1);
+  saveTrades();
+  renderJurnal();
+  renderBacktest();
+}
+
+function clearJurnal() {
+  if (!confirm('Hapus semua data jurnal?')) return;
+  trades = [];
+  saveTrades();
+  renderJurnal();
+  renderBacktest();
+}
+
+function hitung() {
+  const modal = parseFloat(document.getElementById('k-modal').value) || 0;
+  const riskPct = parseFloat(document.getElementById('k-risk-pct').value) || 2;
+  const entry = parseFloat(document.getElementById('k-entry').value) || 0;
+  const sl = parseFloat(document.getElementById('k-sl').value) || 0;
+  const tp = parseFloat(document.getElementById('k-tp').value) || 0;
+
+  if (!modal || !entry || !sl) { document.getElementById('k-out').style.display='none'; return; }
+
+  const risikoRp = modal * (riskPct / 100);
+  const risikoPerLembar = Math.abs(entry - sl);
+  if (risikoPerLembar <= 0) return;
+
+  const lotRekom = Math.floor(risikoRp / (risikoPerLembar * 100));
+  const lotFinal = Math.max(1, lotRekom);
+  const modalDipakai = entry * lotFinal * 100;
+  const feeBeli = modalDipakai * 0.0015;
+  const feeJual = tp > 0 ? tp * lotFinal * 100 * 0.0025 : entry * lotFinal * 100 * 0.0025;
+  const totalFee = feeBeli + feeJual;
+
+  const plLoss = (sl - entry) * lotFinal * 100 - feeBeli - (sl * lotFinal * 100 * 0.0025);
+  const plTp = tp > 0 ? (tp - entry) * lotFinal * 100 - totalFee : null;
+  const rr = plTp !== null && plLoss !== 0 ? (plTp / Math.abs(plLoss)).toFixed(2) : null;
+  const riskCheck = (Math.abs(plLoss) / modal * 100).toFixed(2);
+
+  document.getElementById('k-risiko-rp').textContent = fmtRp(risikoRp);
+  document.getElementById('k-lot').textContent = lotFinal + ' lot';
+  document.getElementById('k-modal-dipakai').textContent = fmtRp(modalDipakai);
+  document.getElementById('k-risk-check').textContent = riskCheck + '%';
+  document.getElementById('k-fee-beli').textContent = fmtRp(feeBeli);
+  document.getElementById('k-fee-jual').textContent = fmtRp(feeJual);
+  document.getElementById('k-pl-loss').textContent = fmtRp(plLoss);
+  document.getElementById('k-pl-tp').textContent = plTp !== null ? fmtRp(plTp) : '-';
+  document.getElementById('k-rr').textContent = rr ? rr + ':1' : '-';
+  document.getElementById('k-out').style.display = 'block';
+
+  const verd = document.getElementById('k-verdict');
+  if (rr && parseFloat(rr) >= 1.5) {
+    verd.innerHTML = '<div class="verdict-box pass"><div class="verdict-text pass">Setup layak — RR ' + rr + ':1</div><div class="verdict-sub pass">Risk:Reward sudah di atas 1.5:1, boleh dipertimbangkan.</div></div>';
+  } else if (rr && parseFloat(rr) >= 1) {
+    verd.innerHTML = '<div class="verdict-box warn"><div class="verdict-text warn">RR tipis — ' + rr + ':1</div><div class="verdict-sub warn">Di bawah 1.5:1. Pertimbangkan ulang, geser SL or TP.</div></div>';
+  } else {
+    verd.innerHTML = '<div class="verdict-box fail"><div class="verdict-text fail">RR jelek — jangan dipaksakan</div><div class="verdict-sub fail">Risk lebih besar dari reward. Skip setup ini.</div></div>';
+  }
+}
+
+function renderBacktest() {
+  if (!trades.length) {
+    document.getElementById('bt-total').textContent = '0';
+    document.getElementById('bt-win').textContent = '0';
+    document.getElementById('bt-loss').textContent = '0';
+    document.getElementById('bt-wr').textContent = '0%';
+    document.getElementById('bt-avg-gain').textContent = '-';
+    document.getElementById('bt-avg-loss').textContent = '-';
+    document.getElementById('bt-rr').textContent = '-';
+    document.getElementById('bt-exp').textContent = '-';
+    document.getElementById('bt-total-pl').textContent = 'Rp 0';
+    document.getElementById('bt-dd').textContent = '-';
+    document.getElementById('bt-best').textContent = '-';
+    document.getElementById('bt-worst').textContent = '-';
+    document.getElementById('bt-verdict').innerHTML = '<div class="note">Belum ada data transaksi. Isi jurnal dulu minimal 10 trade.</div>';
+    return;
+  }
+
+  const wins = trades.filter(t => t.hasil === 'W');
+  const losses = trades.filter(t => t.hasil === 'L');
+  const total = trades.length;
+  const winRate = wins.length / total;
+
+  const gainNets = wins.map(t => t.net);
+  const lossNets = losses.map(t => Math.abs(t.net));
+  const avgGain = gainNets.length ? gainNets.reduce((a,b) => a+b, 0) / gainNets.length : 0;
+  const avgLoss = lossNets.length ? lossNets.reduce((a,b) => a+b, 0) / lossNets.length : 0;
+  const rr = avgLoss > 0 ? (avgGain / avgLoss).toFixed(2) : 0;
+  const exp = (winRate * avgGain) - ((1 - winRate) * avgLoss);
+  const totalPL = trades.reduce((a, t) => a + t.net, 0);
+  const allNets = trades.map(t => t.net);
+  const best = Math.max(...allNets);
+  const worst = Math.min(...allNets);
+
+  let peak = 0, cumul = 0, maxDD = 0;
+  allNets.forEach(n => {
+    cumul += n;
+    if (cumul > peak) peak = cumul;
+    const dd = peak - cumul;
+    if (dd > maxDD) maxDD = dd;
+  });
+
+  document.getElementById('bt-total').textContent = total;
+  document.getElementById('bt-win').textContent = wins.length;
+  document.getElementById('bt-loss').textContent = losses.length;
+  const wrEl = document.getElementById('bt-wr');
+  wrEl.textContent = (winRate * 100).toFixed(1) + '%';
+  wrEl.className = 'mval ' + (winRate >= 0.5 ? 'green' : 'red');
+  document.getElementById('bt-avg-gain').textContent = fmtRp(avgGain);
+  document.getElementById('bt-avg-loss').textContent = fmtRp(avgLoss);
+  const rrEl = document.getElementById('bt-rr');
+  rrEl.textContent = rr + ':1';
+  rrEl.className = 'mval ' + (parseFloat(rr) >= 1.5 ? 'green' : parseFloat(rr) >= 1 ? 'amber' : 'red');
+  const expEl = document.getElementById('bt-exp');
+  expEl.textContent = fmtRp(exp) + '/trade';
+  expEl.className = 'mval ' + (exp > 0 ? 'green' : 'red');
+  const tplEl = document.getElementById('bt-total-pl');
+  tplEl.textContent = fmtRp(totalPL);
+  tplEl.className = 'mval ' + (totalPL >= 0 ? 'green' : 'red');
+  document.getElementById('bt-dd').textContent = fmtRp(maxDD);
+  document.getElementById('bt-best').textContent = fmtRp(best);
+  document.getElementById('bt-worst').textContent = fmtRp(worst);
+
+  const v = document.getElementById('bt-verdict');
+  const pass = winRate >= 0.5 && parseFloat(rr) >= 1.5 && exp > 0 && total >= 20;
+  const partial = winRate >= 0.5 && exp > 0;
+  if (pass) {
+    v.innerHTML = '<div class="verdict-box pass"><div class="verdict-text pass">Sistem layak dipakai</div><div class="verdict-sub pass">Winrate ' + (winRate*100).toFixed(0) + '%, RR ' + rr + ':1, expectancy positif. Lanjutkan dengan disiplin yang sama.</div></div>';
+  } else if (partial) {
+    v.innerHTML = '<div class="verdict-box warn"><div class="verdict-text warn">Belum cukup sample atau RR masih tipis</div><div class="verdict-sub warn">Winrate oke tapi butuh lebih banyak data atau perbaikan RR. Tambah trade dulu sampai minimal 30–50.</div></div>';
+  } else {
+    v.innerHTML = '<div class="verdict-box fail"><div class="verdict-text fail">Sistem belum layak</div><div class="verdict-sub fail">Winrate atau expectancy masih negatif. Evaluasi ulang setup, entry, dan cut loss.</div></div>';
+  }
+}
+
+document.getElementById('j-tgl').value = new Date().toISOString().split('T')[0];
+renderJurnal();
+renderBacktest();
+</script>
+
+</body>
+</html>
